@@ -5,6 +5,11 @@ import './App.css'
 //import Fruits from '../Fruits'
 import Users from '../../Users'
 import Fruits from '../Fruits'
+import ColorPicker from '../../ColorPicker'
+import Toggler from '../../Toggler'
+import { Profile } from '../../Profile'
+import { Focus } from '../../Focus'
+import { FootballerSearch } from '../../FootballerSearch'
 
 function App() {
   let initialState = 0;
@@ -27,12 +32,6 @@ const users = [
   // }
 
   // to update the whole object
-  const [user, setUser] = useState({name:"John Doe", age:34, city: "New York"})
-  
-  const handleChange = (e)=>{
-    const {name, value} = e.target
-    setUser(prev =>({...prev, [name]: value}))
-  }
 
 
   //Add items
@@ -51,11 +50,7 @@ const users = [
    }
 
 
-   // toggle visibility
-   const [isVisible, setIsVisible] = useState(false)
-   function handleVisibility(){
-    setIsVisible(!isVisible)
-   }
+  
   return (
     <>
       <div>
@@ -96,21 +91,8 @@ const users = [
         })}
       </div>
 
-      <div>
-      <h1>User Profile</h1>
-      <p>Name: {user.name}</p>
-      <p>Age: {user.age}</p>
-      <p>City: {user.city}</p>
-
-      <h2>Update User Age </h2>
-      <input type="number" name="age" value={user.age} onChange={handleChange} />
-
-      <h2>Update User Name </h2>
-      <input type="text" name="name" value={user.name} onChange={handleChange} />
-
-      <h2>Update User City </h2>
-      <input type="text" name="city" value={user.city} onChange={handleChange} />
-    </div>
+     <Profile />
+    
     <div className='add-items'>
       <h1>add Item</h1>
     
@@ -125,10 +107,11 @@ const users = [
         <button onClick={addItem}>Add</button>
       </div>
     </div>
-    <div id='toggle-container'>
-      <button id="toggle-button" onClick={handleVisibility}>{isVisible? "Hide": "Show"} message</button>
-     {isVisible && <p id='message'> I love Coding!</p>}
-    </div>
+ 
+     <Toggler />
+    < ColorPicker />
+    <Focus />
+    < FootballerSearch /> 
     </>
   )
 }
